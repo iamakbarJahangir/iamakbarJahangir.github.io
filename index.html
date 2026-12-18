@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akbar Jahangir · Unity Mobile Game Developer</title>
+<meta name="description" content="Akbar Jahangir is a Unity mobile game developer from Lahore, Pakistan. Puzzle, hypercasual and multiplayer games in C#, with AdMob, Unity IAP and Firebase.">
+<meta property="og:title" content="Akbar Jahangir · Unity Mobile Game Developer">
+<meta property="og:description" content="Puzzle, hypercasual and multiplayer games in Unity & C#. 45+ iOS and 5+ Google Play games worked on.">
+<meta property="og:image" content="https://raw.githubusercontent.com/iamakbarJahangir/iamakbarJahangir/main/docs/banner.jpg">
+<meta property="og:url" content="https://iamakbarjahangir.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236e5aeb'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>AJ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a12;--bg2:#11111c;--card:#151522;--line:#262638;
+  --text:#ececf4;--muted:#9b9bb3;--accent:#7c6cf0;--accent2:#a99bff;--cyan:#38d3c9;--yellow:#f5c84c;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* background glow */
+.bg-glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-glow span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
+.bg-glow span:nth-child(1){width:520px;height:520px;background:var(--accent);top:-140px;left:-120px}
+.bg-glow span:nth-child(2){width:420px;height:420px;background:var(--cyan);top:40%;right:-160px;animation-delay:-6s;opacity:.18}
+.bg-glow span:nth-child(3){width:380px;height:380px;background:#c04bd8;bottom:-160px;left:30%;animation-delay:-12s;opacity:.18}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(10,10,18,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:18px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#b05bd6);font-size:14px}
+.nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#9a5be0);box-shadow:0 8px 30px -8px rgba(124,108,240,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(124,108,240,.85)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+.nav-cta{padding:9px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.02)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(40px,6.4vw,74px);margin:20px 0 14px;letter-spacing:-1.5px}
+.grad{background:linear-gradient(90deg,var(--accent2),var(--cyan) 60%,var(--accent2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.typed{font-size:clamp(18px,2.3vw,24px);color:var(--muted);min-height:1.6em}
+.typed .t{color:var(--text);font-weight:600}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent2);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{margin:18px 0 30px;color:var(--muted);max-width:560px;font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.socials{display:flex;gap:12px;margin-top:30px}
+.socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--muted);transition:all .2s}
+.socials a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px;fill:currentColor}
+
+.photo-wrap{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:1}
+.photo-ring{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--cyan),#c04bd8,var(--accent));animation:spin 8s linear infinite;filter:blur(1px)}
+.photo-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:1;background:#f5c84c}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;z-index:2;padding:10px 14px;border-radius:14px;background:rgba(21,21,34,.9);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);animation:bob 5s ease-in-out infinite}
+.chip small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.chip .ico{font-size:20px}
+.chip.c1{top:6%;left:-14%}
+.chip.c2{bottom:14%;left:-18%;animation-delay:-1.6s}
+.chip.c3{top:40%;right:-16%;animation-delay:-3.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-10px}
+.stat{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.stat .num{font-family:"Space Grotesk";font-size:38px;font-weight:700}
+.stat .num span{color:var(--accent2)}
+.stat p{color:var(--muted);font-size:14px}
+
+/* sections */
+section{padding:100px 0}
+.eyebrow{font-family:"JetBrains Mono";color:var(--accent2);font-size:13.5px;letter-spacing:1px}
+.section-title{font-size:clamp(30px,4vw,44px);margin:10px 0 14px;letter-spacing:-.8px}
+.section-sub{color:var(--muted);max-width:620px;margin-bottom:46px}
+
+/* featured */
+.featured{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+.featured .media{position:relative;overflow:hidden;min-height:320px}
+.featured .media img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.featured:hover .media img{transform:scale(1.05)}
+.featured .body{padding:38px}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(124,108,240,.14);color:var(--accent2);margin:0 6px 8px 0}
+.featured h3{font-size:30px;margin:14px 0 12px}
+.featured ul{list-style:none;margin:18px 0 26px;display:grid;gap:9px}
+.featured li{display:flex;gap:10px;color:#c9c9da;font-size:15px}
+.featured li::before{content:"▹";color:var(--cyan)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+
+/* projects grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(124,108,240,.6);box-shadow:0 24px 50px -24px rgba(124,108,240,.55)}
+.card .thumb{aspect-ratio:4/3;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .body{padding:24px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.card .more{color:var(--accent2);font-weight:600;font-size:14px}
+
+/* toolkit */
+.toolkit{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:40px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(circle at 0% 0%,rgba(124,108,240,.18),transparent 55%),var(--card)}
+.code{background:#0c0c16;border:1px solid var(--line);border-radius:14px;padding:22px;font-family:"JetBrains Mono";font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .k{color:#c792ea}.code .f{color:#82aaff}.code .s{color:#c3e88d}.code .c{color:#5f6b8a}.code .n{color:#f78c6c}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px}
+.checks div{font-size:14.5px;color:#c9c9da}
+.checks div::before{content:"✓ ";color:#3ddc84;font-weight:700}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);transition:transform .3s,border-color .3s}
+.service:hover{transform:translateY(-6px);border-color:rgba(56,211,201,.55)}
+.service .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(124,108,240,.14);margin-bottom:18px}
+.service h3{font-size:19px;margin-bottom:8px}
+.service p{color:var(--muted);font-size:14.5px}
+
+/* video */
+.video{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.video iframe,.video button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video button{cursor:pointer;background:center/cover no-repeat;display:grid;place-items:center}
+.video button::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.play{position:relative;width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9a5be0);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(124,108,240,.6);animation:ring 2.2s infinite}
+.play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(124,108,240,.6)}80%{box-shadow:0 0 0 26px rgba(124,108,240,0)}100%{box-shadow:0 0 0 0 rgba(124,108,240,0)}}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px;border-left:2px solid var(--line);display:grid;gap:30px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-38px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .when{font-family:"JetBrains Mono";font-size:13px;color:var(--accent2)}
+.tl h3{font-size:20px;margin:4px 0}
+.tl .where{color:var(--cyan);font-size:14.5px;font-weight:500;margin-bottom:8px}
+.tl p{color:var(--muted);font-size:15px;max-width:720px}
+
+/* stack */
+.stack{display:flex;flex-wrap:wrap;gap:12px}
+.pill{padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:500;font-size:14.5px;transition:all .25s}
+.pill:hover{border-color:var(--accent);transform:translateY(-3px);color:var(--accent2)}
+
+/* contact */
+.contact{text-align:center;padding:64px 30px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(124,108,240,.25),transparent 60%),var(--card)}
+.contact h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 30px}
+.contact .hero-actions{justify-content:center}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,10,18,.97);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:16px 4vw;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .hero .wrap,.featured,.toolkit{grid-template-columns:1fr}
+  .hero .wrap{text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-actions,.socials{justify-content:center}
+  .photo-wrap{order:-1;width:min(260px,70vw)}
+  .chip{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid,.services{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><b>AJ</b>Akbar Jahangir</a>
+    <div class="nav-links" id="links">
+      <a href="#work">Work</a>
+      <a href="#toolkit">Open Source</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:jahangirakbar015@gmail.com" class="btn btn-primary nav-cta">Let's talk</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge reveal"><span class="dot"></span>Open to new projects</span>
+      <h1 class="reveal d1">Hi, I'm <span class="grad">Akbar Jahangir</span></h1>
+      <div class="typed reveal d2">I build <span class="t" id="typed"></span><span class="caret"></span></div>
+      <p class="lead reveal d2">Unity mobile game developer from Lahore, Pakistan. I make puzzle, hypercasual and multiplayer games in C#, and I take care of what makes them work as products: ads, in-app purchases, smooth performance and store-ready builds.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#work" class="btn btn-primary">See my games →</a>
+        <a href="https://youtu.be/sQ9_klaQMW8" target="_blank" rel="noopener" class="btn btn-ghost">▶ Watch showreel</a>
+      </div>
+      <div class="socials reveal d3">
+        <a href="https://github.com/iamakbarJahangir" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/akbarjahangir" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+        <a href="https://www.youtube.com/@akbarjahangirdev" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a href="mailto:jahangirakbar015@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.7L2.4 6.5v.3L12 13l9.6-6.2v-.3L12 12.7z"/></svg></a>
+      </div>
+    </div>
+    <div class="photo-wrap reveal d2">
+      <div class="photo-ring"></div>
+      <div class="photo"><img src="profile.jpg" alt="Akbar Jahangir" width="760" height="760"></div>
+      <div class="chip c1"><span class="ico">🎮</span><div>Unity 6<small>C# · URP</small></div></div>
+      <div class="chip c2"><span class="ico">🧩</span><div>Puzzle games<small>level-based</small></div></div>
+      <div class="chip c3"><span class="ico">📱</span><div>Android<small>& iOS</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><div class="num"><span class="count" data-to="45">0</span><span>+</span></div><p>Unity games worked on, live on the App Store</p></div>
+    <div class="stat reveal d1"><div class="num"><span class="count" data-to="5">0</span><span>+</span></div><p>Games live on Google Play</p></div>
+    <div class="stat reveal d2"><div class="num"><span class="count" data-to="6">0</span></div><p>Open-source projects on GitHub</p></div>
+    <div class="stat reveal d3"><div class="num"><span class="count" data-to="28">0</span></div><p>Unit tests in my Unity toolkit</p></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow reveal">// SELECTED WORK</div>
+    <h2 class="section-title reveal">Games I've built</h2>
+    <p class="section-sub reveal">From a 4-player offline battle royale to one-tap hypercasual games. Every project has its code and a full write-up on GitHub.</p>
+
+    <article class="featured reveal">
+      <div class="media"><img src="https://raw.githubusercontent.com/iamakbarJahangir/Last-Stand-Battle-Royale/main/docs/cover.jpg" alt="Last Stand – offline multiplayer battle royale" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">Featured</span><span class="tag">Multiplayer</span><span class="tag">Unity 6</span>
+        <h3>Last Stand: Offline Battle Royale</h3>
+        <p style="color:var(--muted)">A 3D battle royale for Android. One phone hosts and up to three friends join over a hotspot or Wi-Fi, with no internet needed.</p>
+        <ul>
+          <li>Mirror networking with automatic host discovery</li>
+          <li>AI bots with Easy, Medium and Hard difficulty</li>
+          <li>Shrinking safe zone, loot and Solo / Duo / Squad modes</li>
+          <li>Low-end phone mode for a steady 45 FPS</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-primary" href="https://github.com/iamakbarJahangir/Last-Stand-Battle-Royale" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid">
+      <a class="card reveal" href="https://github.com/iamakbarJahangir/Sky-Flip-Stack" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://raw.githubusercontent.com/iamakbarJahangir/Sky-Flip-Stack/main/docs/cover.jpg" alt="Sky Flip Stack" loading="lazy"></div>
+        <div class="body"><span class="tag">Hypercasual</span><span class="tag">Android</span><h3>Sky Flip Stack</h3><p>One-tap stacking game: cut the overhang, chase perfect-drop streaks and beat your high score as the speed rises.</p><span class="more">View on GitHub →</span></div>
+      </a>
+      <a class="card reveal d1" href="https://github.com/iamakbarJahangir/Cube-Runner-Game" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://raw.githubusercontent.com/iamakbarJahangir/Cube-Runner-Game/main/docs/cover.jpg" alt="Cube Runner" loading="lazy"></div>
+        <div class="body"><span class="tag">Endless runner</span><span class="tag">Object pooling</span><h3>Cube Runner</h3><p>3D endless runner with joystick controls, coins, saved progress and a pooled road that never ends.</p><span class="more">View on GitHub →</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/iamakbarJahangir/Card-Groove" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://raw.githubusercontent.com/iamakbarJahangir/Card-Groove/main/docs/cover.jpg" alt="Card Groove" loading="lazy"></div>
+        <div class="body"><span class="tag">Rhythm</span><span class="tag">SOLID</span><h3>Card Groove</h3><p>Rhythm card game with Perfect / Good / Miss timing, audio sync and ScriptableObject cards.</p><span class="more">View on GitHub →</span></div>
+      </a>
+      <a class="card reveal d1" href="https://github.com/iamakbarJahangir/Card-Player-Game" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://raw.githubusercontent.com/iamakbarJahangir/Card-Player-Game/main/docs/cover.jpg" alt="Card Player" loading="lazy"></div>
+        <div class="body"><span class="tag">MVP</span><span class="tag">NUnit</span><h3>Card Player</h3><p>Card game logic built on the MVP pattern and covered by NUnit unit tests.</p><span class="more">View on GitHub →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" style="padding-top:20px">
+  <div class="wrap">
+    <div class="toolkit reveal">
+      <div>
+        <div class="eyebrow">// OPEN SOURCE</div>
+        <h2 class="section-title" style="font-size:34px">Unity Mobile Toolkit</h2>
+        <p style="color:var(--muted)">The base systems every mobile game needs, packaged once, tested, and installable with one URL in the Package Manager.</p>
+        <div class="checks">
+          <div>Object pooling</div><div>Safe save system</div>
+          <div>AdMob + smart ad pacing</div><div>Unity IAP + Remove Ads</div>
+          <div>Level stars & unlocks</div><div>Audio & haptics</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://github.com/iamakbarJahangir/Unity-Mobile-Toolkit" target="_blank" rel="noopener">View on GitHub →</a>
+          <span class="btn btn-ghost mono" style="font-size:13px">28 tests passing ✓</span>
+        </div>
+      </div>
+<div class="code"><span class="c">// Interstitial only when it won't annoy the player</span>
+<span class="f">AdsManager</span>.Instance.<span class="f">OnLevelCompleted</span>(() =&gt; <span class="f">LoadNextLevel</span>());
+
+<span class="c">// Rewarded ad</span>
+<span class="f">AdsManager</span>.Instance.<span class="f">ShowRewarded</span>(earned =&gt;
+{
+    <span class="k">if</span> (earned) <span class="f">AddCoins</span>(<span class="n">50</span>);
+});
+
+<span class="c">// Save progress in one line</span>
+progress.<span class="f">CompleteLevel</span>(<span class="n">4</span>, earnedStars: <span class="n">3</span>);
+save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow reveal">// WHAT I DO</div>
+    <h2 class="section-title reveal">How I can help</h2>
+    <p class="section-sub reveal">Whether you're starting a new game or fixing one that's already live.</p>
+    <div class="services">
+      <div class="service reveal"><div class="ico">🧩</div><h3>New mobile games</h3><p>Puzzle, hypercasual and endless games, from first prototype to a polished release build.</p></div>
+      <div class="service reveal d1"><div class="ico">💰</div><h3>Ads & in-app purchases</h3><p>AdMob banners, interstitials and rewarded ads, Unity IAP shops and Remove Ads, set up the right way.</p></div>
+      <div class="service reveal d2"><div class="ico">🐞</div><h3>Bug fixing</h3><p>Finding and fixing crashes and broken logic in existing 2D and 3D Unity projects.</p></div>
+      <div class="service reveal"><div class="ico">⚡</div><h3>Optimization</h3><p>Profiling, object pooling and draw-call work so your game runs smoothly on low-end phones.</p></div>
+      <div class="service reveal d1"><div class="ico">🌐</div><h3>Multiplayer</h3><p>Local multiplayer with Mirror: LAN / hotspot discovery, host-authoritative gameplay and AI bots.</p></div>
+      <div class="service reveal d2"><div class="ico">🚀</div><h3>Publishing</h3><p>Android builds (AAB), Firebase Analytics and Authentication, and Google Play release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="showreel" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow reveal">// SHOWREEL</div>
+    <h2 class="section-title reveal">See it in action</h2>
+    <div class="video reveal" id="video">
+      <button aria-label="Play showreel" style="background-image:url('https://img.youtube.com/vi/sQ9_klaQMW8/maxresdefault.jpg')"><span class="play"></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">// EXPERIENCE</div>
+    <h2 class="section-title reveal">Where I've worked</h2>
+    <p class="section-sub reveal">Production work on real games, with deadlines, reviews and live players.</p>
+    <div class="timeline">
+      <div class="tl reveal"><div class="when">2026 — PRESENT</div><h3>Unity Game Developer</h3><div class="where">Mobile game studio</div><p>Building and maintaining mobile puzzle games: gameplay systems, clean C# architecture, ads and in-app purchases, and production-ready builds.</p></div>
+      <div class="tl reveal"><div class="when">2025</div><h3>Game Developer</h3><div class="where">Software company</div><p>2D/3D games and physics-based simulation experiences in Unity: gameplay programming, UI, level design and optimization.</p></div>
+      <div class="tl reveal"><div class="when">2025</div><h3>Game Developer Intern</h3><div class="where">XR studio</div><p>Worked on immersive game experiences in Unity, with a focus on gameplay systems and mobile performance.</p></div>
+      <div class="tl reveal"><div class="when">2022 — 2026</div><h3>BS Information Technology</h3><div class="where">University of the Punjab, Lahore</div><p>Software engineering, data structures and game development, ending with a multiplayer battle royale built in Unity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow reveal">// TECH STACK</div>
+    <h2 class="section-title reveal">Tools I use every day</h2>
+    <div class="stack reveal">
+      <span class="pill">Unity 6</span><span class="pill">C#</span><span class="pill">URP</span><span class="pill">AdMob</span><span class="pill">Unity IAP</span><span class="pill">Firebase</span><span class="pill">Mirror Networking</span><span class="pill">TextMesh Pro</span><span class="pill">NUnit</span><span class="pill">Unity Profiler</span><span class="pill">Android / AAB</span><span class="pill">Git & GitHub</span><span class="pill">Visual Studio</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="eyebrow">// CONTACT</div>
+      <h2>Have a game in mind?</h2>
+      <p>New game, a bug to fix, or ads and in-app purchases to add, send me a message and I will get back to you soon.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:jahangirakbar015@gmail.com">✉ jahangirakbar015@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/akbarjahangir" target="_blank" rel="noopener">Message on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Akbar Jahangir · Unity Mobile Game Developer · Lahore, Pakistan</div>
+</footer>
+
+<script>
+// nav background on scroll + mobile menu
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// typing effect
+const words=['puzzle games','hypercasual games','multiplayer games','smooth mobile games','games that earn'];
+const el=document.getElementById('typed');
+if(reduce){el.textContent=words[0];}else{
+  let w=0,i=0,del=false;
+  (function tick(){
+    const word=words[w];
+    el.textContent=word.slice(0,i);
+    if(!del&&i<word.length){i++;setTimeout(tick,70);}
+    else if(!del){del=true;setTimeout(tick,1600);}
+    else if(i>0){i--;setTimeout(tick,35);}
+    else{del=false;w=(w+1)%words.length;setTimeout(tick,300);}
+  })();
+}
+
+// scroll reveal + counters
+const countUp=node=>{
+  const to=+node.dataset.to; if(reduce){node.textContent=to;return;}
+  const start=performance.now(),dur=1400;
+  (function step(t){const p=Math.min((t-start)/dur,1);node.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(start);
+};
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.count').forEach(countUp);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+
+// subtle 3D tilt on project cards
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
+  });
+}
+
+// load YouTube only when the visitor clicks play
+document.querySelector('#video button').onclick=function(){
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/sQ9_klaQMW8?autoplay=1&rel=0';
+  f.title='Akbar Jahangir – Unity games showreel';
+  f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen=true;
+  this.replaceWith(f);
+};
+</script>
+</body>
+</html>
