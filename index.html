@@ -97,7 +97,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 /* sections */
 section{padding:100px 0}
-.eyebrow{font-family:"JetBrains Mono";color:var(--accent2);font-size:13.5px;letter-spacing:1px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:var(--accent2);letter-spacing:0}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+.contact .eyebrow{justify-content:center}
 .section-title{font-size:clamp(30px,4vw,44px);margin:10px 0 14px;letter-spacing:-.8px}
 .section-sub{color:var(--muted);max-width:620px;margin-bottom:46px}
 
@@ -259,7 +261,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
 
 <section id="work">
   <div class="wrap">
-    <div class="eyebrow reveal">// SELECTED WORK</div>
+    <div class="eyebrow reveal">Selected work</div>
     <h2 class="section-title reveal">Games I've built</h2>
     <p class="section-sub reveal">From a 4-player offline battle royale to one-tap hypercasual games. Every project has its code and a full write-up on GitHub.</p>
 
@@ -306,7 +308,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
   <div class="wrap">
     <div class="toolkit reveal">
       <div>
-        <div class="eyebrow">// OPEN SOURCE</div>
+        <div class="eyebrow">Open source</div>
         <h2 class="section-title" style="font-size:34px">Unity Mobile Toolkit</h2>
         <p style="color:var(--muted)">The base systems every mobile game needs, packaged once, tested, and installable with one URL in the Package Manager.</p>
         <div class="checks">
@@ -337,7 +339,7 @@ save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</
 
 <section id="services">
   <div class="wrap">
-    <div class="eyebrow reveal">// WHAT I DO</div>
+    <div class="eyebrow reveal">What I do</div>
     <h2 class="section-title reveal">How I can help</h2>
     <p class="section-sub reveal">Whether you're starting a new game or fixing one that's already live.</p>
     <div class="services">
@@ -353,7 +355,7 @@ save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</
 
 <section id="showreel" style="padding-top:20px">
   <div class="wrap">
-    <div class="eyebrow reveal">// SHOWREEL</div>
+    <div class="eyebrow reveal">Showreel</div>
     <h2 class="section-title reveal">See it in action</h2>
     <div class="video reveal" id="video">
       <button aria-label="Play showreel" style="background-image:url('https://img.youtube.com/vi/sQ9_klaQMW8/maxresdefault.jpg')"><span class="play"></span></button>
@@ -363,7 +365,7 @@ save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</
 
 <section id="experience">
   <div class="wrap">
-    <div class="eyebrow reveal">// EXPERIENCE</div>
+    <div class="eyebrow reveal">Experience</div>
     <h2 class="section-title reveal">Where I've worked</h2>
     <p class="section-sub reveal">Production work on real games, with deadlines, reviews and live players.</p>
     <div class="timeline">
@@ -378,7 +380,7 @@ save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</
 
 <section id="stack" style="padding-top:10px">
   <div class="wrap">
-    <div class="eyebrow reveal">// TECH STACK</div>
+    <div class="eyebrow reveal">Tech stack</div>
     <h2 class="section-title reveal">Tools I use every day</h2>
     <div class="stack reveal">
       <span class="pill">Unity 6</span><span class="pill">C#</span><span class="pill">URP</span><span class="pill">AdMob</span><span class="pill">Unity IAP</span><span class="pill">Firebase</span><span class="pill">Mirror Networking</span><span class="pill">TextMesh Pro</span><span class="pill">NUnit</span><span class="pill">Unity Profiler</span><span class="pill">Android / AAB</span><span class="pill">Git & GitHub</span><span class="pill">Visual Studio</span>
@@ -389,7 +391,7 @@ save.<span class="f">Save</span>(<span class="s">"progress"</span>, progress);</
 <section id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <div class="eyebrow">// CONTACT</div>
+      <div class="eyebrow">Contact</div>
       <h2>Have a game in mind?</h2>
       <p>New game, a bug to fix, or ads and in-app purchases to add, send me a message and I will get back to you soon.</p>
       <div class="hero-actions">
